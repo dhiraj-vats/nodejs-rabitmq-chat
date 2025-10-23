@@ -1,0 +1,330 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #e9ecf3;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar (Left Panel) */
+.sidebar {
+  width: 28%;
+  background-color: #ffffff;
+  border-right: 1px solid #d6dbe6;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-header {
+  padding: 15px;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.search-bar {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  background-color: #f9fafc;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 18px;
+  border: 1px solid #c7ccd8;
+  outline: none;
+  font-size: 14px;
+  background-color: #fff;
+  transition: 0.3s ease;
+}
+
+.search-bar input:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 0 4px rgba(75, 108, 183, 0.2);
+}
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+  background-color: #ffffff;
+}
+
+.user-list li {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #f0f2f5;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.user-list li:hover {
+  background-color: #f5f8fc;
+  transform: scale(1.01);
+}
+
+.user-list li.active {
+  background-color: #e8eefb;
+}
+
+.user-list li .avatar {
+  background-color: #4b6cb7;
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Chat Section */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3f5fa;
+}
+
+.chat-header {
+  padding: 15px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #dce1eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.chat-user-info {
+  display: flex;
+  align-items: center;
+}
+
+.chat-user-info .avatar {
+  background-color: #4b6cb7;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+.chat-user-name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  background-color: #f3f5fa;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Message bubbles */
+.message {
+  max-width: 60%;
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  position: relative;
+  word-wrap: break-word;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  animation: fadeIn 0.2s ease;
+}
+
+/* Sent (User) */
+.sent {
+  align-self: flex-end;
+  background-color: #dce4f7;
+  border-top-right-radius: 2px;
+}
+
+/* Received (Friend) */
+.received {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border-top-left-radius: 2px;
+}
+
+.message time {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 3px;
+  text-align: right;
+}
+
+/* Input box */
+.input-box {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #ffffff;
+  border-top: 1px solid #dce1eb;
+}
+
+.input-box input {
+  flex: 1;
+  border: 1px solid #c7ccd8;
+  padding: 10px 15px;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.input-box input:focus {
+  border-color: #4b6cb7;
+  box-shadow: 0 0 4px rgba(75, 108, 183, 0.2);
+}
+
+.input-box button {
+  background-color: #4b6cb7;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  margin-left: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.input-box button:hover {
+  background-color: #3c579b;
+}
+
+/* Simple fade animation for messages */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+/* Chat box container */
+#chatBox {
+  flex: 1;
+  padding: 20px;
+  background-color: #f3f5fa;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* spacing between messages */
+}
+
+/* Common message style */
+#chatBox .sent,
+#chatBox .received {
+  display: inline-block;
+  max-width: 65%;
+  padding: 10px 15px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin: 4px 0;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Sent (Your messages) */
+#chatBox .sent {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #dce4f7, #c6d4f0);
+  border-top-right-radius: 4px;
+  color: #1a1a1a;
+}
+
+/* Received (Other user's messages) */
+#chatBox .received {
+  align-self: flex-start;
+  background-color: #ffffff;
+  border-top-left-radius: 4px;
+  color: #222;
+}
+
+/* Hover effect for better UI feel */
+#chatBox .sent:hover,
+#chatBox .received:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* Optional scrollbar styling */
+#chatBox::-webkit-scrollbar {
+  width: 6px;
+}
+#chatBox::-webkit-scrollbar-thumb {
+  background-color: #c5cadb;
+  border-radius: 3px;
+}
+
+
+
+
+.login-screen {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.login-screen input {
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.login-screen button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.sent {
+  text-align: right;
+  background-color: #dcf8c6;
+  margin-left: auto;
+  margin-right: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  max-width: 70%;
+}
+
+.received {
+  text-align: left;
+  background-color: #fff;
+  margin-right: auto;
+  margin-left: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  max-width: 70%;
+}
